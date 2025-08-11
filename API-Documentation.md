@@ -1,47 +1,47 @@
 # Canteen
 - /notify/<time>
-    #POST
+    - #POST
 - /update
-    #POST
+    - #POST
 - /<id>/notification/<time>
-    #POST
-    #TODO: CHANGE TO QUERY
+    - #POST
+    - #TODO: CHANGE TO QUERY
 
 - /menu/<lunch or dinner>
-     ? date
+    - ? date
 
 # Exams
 - /update
-    #POST
+    - #POST
 - /exams/search
-     ? query
-     ? page
+    - ? query
+    - ? page
 - /exams/user/<id>
-     ? page
+    - ? page
 - /exams/user/<id>
-     #POST
-     json courses
+    - #POST
+    - json courses
 
 
 # Lectures
 - /notify/<time>
-    #POST
+   - #POST
 - /update
-    #POST
+   - #POST
 - /<id>/notification/<time>
-    #POST
-    #TODO: CHANGE TO QUERY
+   - #POST
+   - #TODO: CHANGE TO QUERY
 - /lectures/<id>
-    #POST
-    ? token
+   - #POST
+   - ? token
 - /lectures/<id>/next
 - /lectures/<id>
-    ? date
+   - ? date
 
 # Maps
 - /maps/<building_id>/<room_id>
 - /maps/multi
-    ? rooms[]
+   - ? rooms[]
 
 # Rooms
 - /rooms/<building_id>
