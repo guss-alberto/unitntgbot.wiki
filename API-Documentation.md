@@ -1,4 +1,4 @@
-If case of errors, or if unspecified the response format is always ```{"message": <message>}``` where message describes what happened or what error occurred
+If case of errors, or unless otherwise specified in the documentation, the response format is always ```{"message": <message>}``` where message describes what happened or what error occurred.
 
 # Canteen
 - **POST** /notify/?time=\<time>
@@ -25,23 +25,23 @@ If case of errors, or if unspecified the response format is always ```{"message"
 - /exams/search?query=\<query>&page=\<page>
     - Searches all future exams matching the \<query> in either course or professor name
     - If the response is too large, it will be paginated, further pages can be accessed by using the <page> query param
-    - Response format: 
+    - Response format: NOTE: Exams are formatted as tuples NOT json objects for easier handling 
 
 ```    {
         "exams": [
-                {
-                "exam_id": <id>
-                "faculty": <str>
-                "name": <str>
-                "date": <str>
-                "registration_start": <iso8601 string>
-                "registration_end": <str>
+                [
+                "exam_id": <id>,
+                "faculty": <str>,
+                "name": <str>,
+                "date": <str>,
+                "registration_start": <iso8601 string>,
+                "registration_end": <str>,
                 "partition": <str>
-                "link": <str>
-                "professors": <str>
-                "is_oral": <bool>
+                "link": <str>,
+                "professors": <str>,
+                "is_oral": <bool>,
                 "is_partial": <bool>
-                },
+                ],
             ...
             ],
         "n_items": <int>,
@@ -73,19 +73,87 @@ If case of errors, or if unspecified the response format is always ```{"message"
    - Sync lectures with UniTrentoApp
    - The token passed in the json body is the one you get by exporting the calendar in the app
 
-- **GET** /lectures/\<id>/next
-   - 
+
 - **GET** /lectures/\<id>?date=\<date>
-   - ? date
+   - Fets all lectures for the user with \<id> at the specified \<date>, if unspecified it is assumed today
+   - Response format:
+```
+        {
+            "lectures": [
+                {
+                    "id": <str>, #unique id for this exact lecture
+                    "course_id": <str>, 
+                    "event_name": <str>,
+                    "lecturer": <str>,
+                    "start": <iso8601 string>,
+                    "end": <iso8601 string>,
+                    "room": <str>, 
+                    "is_cancelled": <bool>
+                },
+                ...
+            ]
+        }
+
+``` 
+- **GET** /lectures/\<id>/next/
+   - Gets the next lecture for the user, this will return multiple values if the user has more than one concurrent lecture starting at the same time.
+   - Also returns a boolean is_today flag which is true only if we are past the starting time for the last lecture of today
+   - Response format is the same as for the previous, with the added "is_today" flag
+
 
 # Maps
-- /maps/<building_id>/<room_id>
-- /maps/multi
-   - ? rooms[]
+- **GET** /maps/\<building_id>/\<room_id>/
+   - Shows on a map where a room is located in the floor where it's in
+   - Currently only supports Povo1, Povo2 and the main building in Mesiano
+   - \<building_id>/ and \<room_id> are in the format used internally by easyroom e.g. E0503/A102
+   - Response type: PNG format image of the map. 
+- **GET** /maps/multi?rooms=[]
+   - Returns one or more maps with all the rooms present in the query param "rooms" are highlighted
+   - It will create one map per floor or building as necessary.
+   - Response type: MULTIPART response of PNG images
 
 # Rooms
-- /rooms/<building_id>
-- /rooms/<building_id>/<room>
+- **GET** /rooms/\<building_id>/
+    - Returns the occupation state of all rooms in the building ID
+    - Response format:
+```
+    {
+        "building_name": <str>,
+        "time": <HH:MM str>, # time of last update
+        "rooms": [
+            {
+                "name": <str>,
+                "capacity": <int>, # number of seats in room, if 0 it means the capacity is unknown
+                "is_free": <bool>,
+                "event": <str>, # The name of the professor or event that is happening in the room
+                "time": <UNIX time int> # the time the room will change state (from busy become free or viceversa) if 0 it means the room will be free all day
+            },
+            ...
+        ]
+
+    }
+```
+- **GET** /rooms/\<building_id>/\<room>/
+    - get the events happening in a specific room from the current time onwards.
+    - response format:
+```
+    {
+        "building_name": <str>, # formatted name, not just id
+        "room_name": <str>,
+        "room_code": <str>,
+        "capacity": <int>, # number of seats in room, if 0 it means the capacity is unknown
+        "time": <HH:MM str>,
+        "room_data": [
+            {
+                "event": <str>  # The name of the professor or event that is happening in the room
+                "time": <int>  # The time when the room changes from free to busy or viceversa
+                "is_free": <bool>
+            },
+            ...
+        ]
+    }
+```
+
 
 # Transit
-- /<route_id>/<sequence>
+- **GET** /<route_id>/<sequence>/
