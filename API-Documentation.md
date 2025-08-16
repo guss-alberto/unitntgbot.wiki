@@ -18,11 +18,11 @@ If case of errors, or unless otherwise specified in the documentation, the respo
     - response format: ```{"menu": <makrdown formatted string>, "date": <iso8601 string>}```
 
 # Exams
-- **POST**/update
+- **POST** /update
     - Fetch all exams for the following sessions
     - Sent automatically by the Updater service
     - No response body
-- /exams/search?query=\<query>&page=\<page>
+- **GET** /exams/search?query=\<query>&page=\<page>
     - Searches all future exams matching the \<query> in either course or professor name
     - If the response is too large, it will be paginated, further pages can be accessed by using the <page> query param
     - Response format: NOTE: Exams are formatted as tuples NOT json objects for easier handling 
@@ -156,4 +156,22 @@ If case of errors, or unless otherwise specified in the documentation, the respo
 
 
 # Transit
-- **GET** /<route_id>/<sequence>/
+- **GET** /\<route_id>/\<sequence>/
+    - Returns information about the bus status for the selected route
+    - \<route_id> is an ID used internally not the route number, it also includes direction information, so for example the id 400 is the 5 line going from Povo to Trento 
+    - \<sequence> lets you view the next scheduled busses in order, so /400/0 will return the next number 5 bus going from Povo to Trento, /400/1 will show the one after, and so on
+    - Response format:  
+```
+    {
+         "delay": <float>, # the delay in minutes of the bus. Is null when live data is unavailable 
+         "lastUpdate": <iso8601 UTC string>, # the time of the last location update from the bus. Is null when live data is unavailable 
+         "currentStopIndex": <int>, # the index in the following "stop" list where the bus currently. Is null when live data is unavailable 
+         "stops": [
+              { 
+                  "arrivalTime": <str>, # HH:MM format
+                  "stopName": <str>
+              },
+              ...
+         ]
+    }
+```
