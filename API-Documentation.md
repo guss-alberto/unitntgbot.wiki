@@ -167,6 +167,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
          "delay": <float>, # the delay in minutes of the bus. Is null when live data is unavailable 
          "lastUpdate": <iso8601 UTC string>, # the time of the last location update from the bus. Is null when live data is unavailable 
          "currentStopIndex": <int>, # the index in the following "stop" list where the bus currently. Is null when live data is unavailable 
+         "totalRoutesCount": <int>, # the number of routes for today
          "stops": [
               { 
                   "arrivalTime": <str>, # HH:MM format
