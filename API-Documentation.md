@@ -43,7 +43,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
                 "is_partial": <bool>
             },
             ...
-            ],
+        ],
         "n_items": <int>,
         "n_pages": <int>,
         "page": <int>,
