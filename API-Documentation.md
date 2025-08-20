@@ -1,4 +1,4 @@
-If case of errors, or unless otherwise specified in the documentation, the response format is always ```{"message": <message>}``` where message describes what happened or what error occurred.
+If case of errors, or unless otherwise specified in the documentation, the response format is always ```{"message": <message>}``` where message describes what happened or what error occurred. 
 
 # Canteen
 - **POST** /notify/?time=\<time>
@@ -27,7 +27,8 @@ If case of errors, or unless otherwise specified in the documentation, the respo
     - If the response is too large, it will be paginated, further pages can be accessed by using the <page> query param
     - Response format: NOTE: Exams are formatted as tuples NOT json objects for easier handling 
 
-```    {
+``` 
+    {
         "exams": [
             {
                 "exam_id": <id>,
