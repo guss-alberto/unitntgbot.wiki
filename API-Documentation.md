@@ -29,7 +29,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
 
 ```    {
         "exams": [
-                [
+            {
                 "exam_id": <id>,
                 "faculty": <str>,
                 "name": <str>,
@@ -41,7 +41,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
                 "professors": <str>,
                 "is_oral": <bool>,
                 "is_partial": <bool>
-                ],
+            },
             ...
             ],
         "n_items": <int>,
