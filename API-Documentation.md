@@ -1,11 +1,11 @@
-If case of errors, or unless otherwise specified in the documentation, the response format is always ```{"message": <message>}``` where message describes what happened or what error occurred. 
+If case of errors, or unless otherwise specified in the documentation, the response format is always ```{"message": <message>}``` where message describes what happened or what error occurred, excluding Server Error 500 cases. 
 
 # Canteen
 - **POST** /notify/?time=\<time>
     - Send menu to all users with notifications enabled at <time>
     - Sent automatically by the Updater service
     - No response body
-- **POST** /update
+- **POST** /update/
     - Fetch the menu for the following weeks
     - Sent automatically by the Updater service
     - No response body
@@ -18,11 +18,11 @@ If case of errors, or unless otherwise specified in the documentation, the respo
     - response format: ```{"menu": <makrdown formatted string>, "date": <iso8601 string>}```
 
 # Exams
-- **POST** /update
+- **POST** /update/
     - Fetch all exams for the following sessions
     - Sent automatically by the Updater service
     - No response body
-- **GET** /exams/search?query=\<query>&page=\<page>
+- **GET** /exams/search/?query=\<query>&page=\<page>
     - Searches all future exams matching the \<query> in either course or professor name
     - If the response is too large, it will be paginated, further pages can be accessed by using the <page> query param
     - Response format: NOTE: Exams are formatted as tuples NOT json objects for easier handling 
@@ -62,9 +62,12 @@ If case of errors, or unless otherwise specified in the documentation, the respo
 - **POST** /notify/?time=\<time>
     - Send lectures to all users with notifications enabled at <time>
     - Sent automatically by the Updater service
-    - No response body
-- **POST** /update
+- **POST** /update/
     - Fetch the lectures for the following weeks
+    - Sent automatically by the Updater service
+    - No response body
+- **POST** /last/?time=\<time>
+    - Get the list of users that have had the last lecture of the current day at <time>
     - Sent automatically by the Updater service
     - No response body
 - **POST** /\<id>/notification/ *body* `{"time":<time>}`
@@ -75,7 +78,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
    - The token passed in the json body is the one you get by exporting the calendar in the app
 
 
-- **GET** /lectures/\<id>?date=\<date>
+- **GET** /lectures/\<id>/?date=\<date>
    - Fets all lectures for the user with \<id> at the specified \<date>, if unspecified it is assumed today
    - Response format:
 ```
@@ -108,7 +111,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
    - Currently only supports Povo1, Povo2 and the main building in Mesiano
    - \<building_id>/ and \<room_id> are in the format used internally by easyroom e.g. E0503/A102
    - Response type: PNG format image of the map. 
-- **GET** /maps/multi?rooms=[]
+- **GET** /maps/multi/?rooms=[]
    - Returns one or more maps with all the rooms present in the query param "rooms" are highlighted
    - It will create one map per floor or building as necessary.
    - Response type: MULTIPART response of PNG images
