@@ -9,7 +9,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
     - Fetch the menu for the following weeks
     - Sent automatically by the Updater service
     - No response body
-- **POST** /\<id>/notification/ *body* `{"time":<time>}`
+- **POST** /\<id>/notification/ *body json:* `{"time":<time>}`
     - Sets the notification time for the user at <time>
     - If <time> is "disable" this disables menu notifications for the user
 
@@ -54,7 +54,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
     - Gets exams the user <id> is subscribed to 
     - Exact same format as for the previous endpoint
 
-- **POST** /exams/user/\<id> *json* `{"courses": [ <id>, ...]}`
+- **POST** /exams/user/\<id> *body json:* `{"courses": [ <id>, ...]}`
     - Subscribes the user to a list of courses in the id
 
 
@@ -66,14 +66,15 @@ If case of errors, or unless otherwise specified in the documentation, the respo
     - Fetch the lectures for the following weeks
     - Sent automatically by the Updater service
     - No response body
-- **POST** /last/?time=\<time>
-    - Get the list of users that have had the last lecture of the current day at <time>
+- **POST** /bus_notify/?time=\<time>
+    - Sends a notification with the next bus time to anyone who's last lecture in povo is about to end (within 20 min of \<time>) 
+    - Current time is used if it's not provided in the query params
     - Sent automatically by the Updater service
     - No response body
-- **POST** /\<id>/notification/ *body* `{"time":<time>}`
+- **POST** /\<id>/notification/ *body json:* `{"time":<time>}`
     - Sets the notification time for the user at <time>
     - If <time> is "disable" this disables lecture notifications for the user
-- **POST** /lectures/\<id> *json* `{"token": <token>}`
+- **POST** /lectures/\<id> *body json:* `{"token": <token>}`
    - Sync lectures with UniTrentoApp
    - The token passed in the json body is the one you get by exporting the calendar in the app
 
