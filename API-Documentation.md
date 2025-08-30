@@ -1,3 +1,5 @@
+Note: This refers to the demo branch, the main branch may not have some of these endpoints
+
 If case of errors, or unless otherwise specified in the documentation, the response format is always ```{"message": <message>}``` where message describes what happened or what error occurred, excluding Server Error 500 cases. 
 
 # Canteen
@@ -83,8 +85,7 @@ If case of errors, or unless otherwise specified in the documentation, the respo
 - **GET**/ courses/\<id>
    - Returns a list of the course_ids you follow
    - Note this doesn't return names, only IDs
-   - Format: `{"message": <string>, courses: [<str>, ...]}`
-
+   - Format: `{"count": <int>, courses: [<str>, ...]}`
 
 
 - **GET** /lectures/\<id>/?date=\<date>
