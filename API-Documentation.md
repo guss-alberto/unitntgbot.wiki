@@ -55,8 +55,10 @@ If case of errors, or unless otherwise specified in the documentation, the respo
     - Exact same format as for the previous endpoint
 
 - **POST** /exams/user/\<id> *body json:* `{"courses": [ <id>, ...]}`
-    - Subscribes the user to a list of courses in the id
+    - Subscribes the user to the courses for the exams listed in the body
 
+- **DELETE** /exams/user/\<id>
+    - Unsubscribes the user from all exams
 
 # Lectures
 - **POST** /notify/?time=\<time>
@@ -74,9 +76,15 @@ If case of errors, or unless otherwise specified in the documentation, the respo
 - **POST** /\<id>/notification/ *body json:* `{"time":<time>}`
     - Sets the notification time for the user at <time>
     - If <time> is "disable" this disables lecture notifications for the user
-- **POST** /lectures/\<id> *body json:* `{"token": <token>}`
+- **POST** /courses/\<id> *body json:* `{"token": <token>}`
    - Sync lectures with UniTrentoApp
    - The token passed in the json body is the one you get by exporting the calendar in the app
+
+- **GET**/ courses/\<id>
+   - Returns a list of the course_ids you follow
+   - Note this doesn't return names, only IDs
+   - Format: `{"message": <string>, courses: [<str>, ...]}`
+
 
 
 - **GET** /lectures/\<id>/?date=\<date>
